@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# PyInstaller 构建产物
+build/
+dist/
+*.spec
+
+# 游戏日志（勿提交，可能包含个人信息）
+Client.log
+client.log
+decrypted_Client.log
