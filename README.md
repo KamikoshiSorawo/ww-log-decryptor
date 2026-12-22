@@ -39,8 +39,15 @@ python decrypt_log.py D:\path\to\Client.log   # 手动指定日志文件
 
 ### 解密原理
 
-- 加密日志以魔数 `A5 EF A5` 开头，或首字节为 `0x00` 且解密后能识别为日志。
-- 跳过前 3 字节后，其余每个字节按奇偶 XOR：奇数 `^ 0xA5`，偶数 `^ 0xEF`。
+- 加密规则：每个密文字节按自身奇偶 XOR —— 奇数 `^ 0xA5`，偶数 `^ 0xEF`。明文日志以 3 字节头 `00 54 50`（`\x00TP`）开头。
+- **旧版日志**：前 3 字节 `00 54 50` 是明文，只有第 4 字节起的正文加密。
+- **新版日志**（2026-12 起）：整个文件（包括 3 字节头）一起加密，从第 1 字节起解密，得到 `00 54 50` + 明文日志。
+- 工具自动识别新旧两种加密格式以及未加密的明文日志；输出时去掉 3 字节头，得到纯文本日志。
+
+### 更新记录
+
+- **v1.1.0**：适配新版“整文件加密”的日志格式，同时继续支持旧版格式。
+- **v1.0.0**：首个版本。
 
 ### 目录结构
 
@@ -69,9 +76,13 @@ A `decrypted_Client.log` file will be created in the same folder.
 python decrypt_log.py [path/to/Client.log]
 ```
 
-**How it works:** encrypted logs start with the magic bytes `A5 EF A5` (or byte
-`0x00` + recognizable decrypted content). After the 3-byte header, each byte is
-XORed with `0xA5` (odd) or `0xEF` (even).
+**How it works:** every ciphertext byte is XORed with `0xA5` (odd byte) or `0xEF`
+(even byte); the plaintext log starts with the 3-byte header `00 54 50` (`\x00TP`).
+
+- **Old format:** the first 3 bytes `00 54 50` are plaintext; only the body is encrypted.
+- **New format** (since Dec 2026): the whole file, including the 3-byte header, is encrypted.
+- Both formats and already-decrypted logs are detected automatically. The 3-byte header is
+  stripped from the output.
 
 ---
 
