@@ -17,12 +17,7 @@
 ### 快速开始（exe 用户）
 
 1. 到 [Releases](../../releases/latest) 下载 `ww-log-decryptor.exe`（单文件，免安装）。
-2. 把游戏日志复制到 exe 所在文件夹：
-
-   ```
-   E:\Wuthering Waves\Wuthering Waves Game\Client\Saved\Logs\Client.log
-   ```
-
+2. 把游戏日志 `Client.log` 复制到 exe 所在文件夹（日志一般在游戏安装目录的 `Wuthering Waves Game\Client\Saved\Logs\` 下，具体以你的实际安装位置为准）。
 3. 双击 exe（或把 `Client.log` 直接拖到 exe 图标上）。
 4. 同目录下生成明文日志 `decrypted_Client.log`，用记事本或任意文本编辑器打开即可。
 
@@ -46,6 +41,7 @@ python decrypt_log.py D:\path\to\Client.log   # 手动指定日志文件
 
 ### 更新记录
 
+- **v1.1.1**：移除示例中的固定安装路径，改为通用说明。
 - **v1.1.0**：适配新版“整文件加密”的日志格式，同时继续支持旧版格式。
 - **v1.0.0**：首个版本。
 
@@ -66,8 +62,8 @@ A tiny offline tool that decrypts the Wuthering Waves client log (`Client.log`)
 into a readable plain-text log (`decrypted_Client.log`).
 
 **Usage (exe):** download `ww-log-decryptor.exe` from [Releases](../../releases/latest),
-put it next to a copy of `Client.log` (normally at
-`<Game>\Wuthering Waves Game\Client\Saved\Logs\Client.log`), then double-click it.
+put it next to a copy of `Client.log` from your game installation (usually under
+`Wuthering Waves Game\Client\Saved\Logs\` inside the game folder), then double-click it.
 A `decrypted_Client.log` file will be created in the same folder.
 
 **Usage (source):** Python 3.10+, stdlib only:

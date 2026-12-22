@@ -30,7 +30,7 @@ from pathlib import Path
 HEADER = b"\x00TP"            # 明文日志的 3 字节头 (hex: 00 54 50)
 OLD_MAGIC = b"\xa5\xef\xa5"   # 早期版本的魔数头
 LOG_MARKER = "Log file open"
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 
 # 解密用的代换表: 下标是密文字节, 值是明文。等价于
 #   plain = cipher ^ (0xA5 if cipher 为奇数 else 0xEF)
@@ -160,8 +160,9 @@ def main() -> None:
         print(f"  程序目录: {app_dir()}")
         print("也可以把日志文件直接拖到本程序图标上。")
         print()
-        print("游戏日志原始位置示例：")
-        print("  E:\\Wuthering Waves\\Wuthering Waves Game\\Client\\Saved\\Logs\\Client.log")
+        print("找不到日志文件？请到游戏安装目录下查找：")
+        print("  Wuthering Waves Game\\Client\\Saved\\Logs\\Client.log")
+        print("（具体位置以你的实际安装位置为准）")
         wait_exit()
         sys.exit(1)
 
